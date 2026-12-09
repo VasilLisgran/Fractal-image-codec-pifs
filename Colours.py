@@ -1,6 +1,7 @@
 import numpy as np
 from PIL import Image
 
+
 def rgb_to_ycbcr(img_rgb):
     matrix = np.array([
         [ 0.29900,  0.58700,  0.11400],
@@ -31,5 +32,5 @@ def subsample_2x(channel):
 
 def upsample_2x(channel, target_shape):
     H, W = target_shape
-    upsampled = np.repeat(np.repeat(channel, 2, axis=0), 2, axis=1)
-    return upsampled[:H, :W]
+    im = Image.fromarray(channel.astype(np.float32), mode="F").resize((W, H), Image.BILINEAR)
+    return np.array(im)

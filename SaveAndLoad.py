@@ -1,6 +1,7 @@
 import numpy as np
 import struct
 
+
 def save_pifs(filename, color_transforms, img_shape=(256, 256)):
     width, height = img_shape
     t_Y = color_transforms['t_Y']
@@ -13,7 +14,7 @@ def save_pifs(filename, color_transforms, img_shape=(256, 256)):
 
         def write_channel(channel_blocks):
             f.write(struct.pack(">I", len(channel_blocks)))
-            
+
             for t in channel_blocks:
                 y, x, size = int(t['y']), int(t['x']), int(t['size'])
                 j, k, s, o = int(t['j']), int(t['k']), float(t['s']), float(t['o'])
